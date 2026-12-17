@@ -119,67 +119,93 @@
         <div class="flex items-start justify-between gap-3">
           <div>
             <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-brand-600 text-white text-[10px] font-semibold tracking-wide mb-1.5">
-              <i class="fa-solid fa-sparkles"></i> 今日現採直送
+              <i class="fa-solid fa-sparkles"></i> 每日新鮮選果 限量供應
             </span>
             <h2 class="text-lg font-bold text-brand-900 leading-snug">新鮮水果每日限量供應</h2>
-            <p class="text-xs text-brand-900/70 mt-1 leading-relaxed">
-              直接點選加入購物車，送出訂單後即可取得編號，價格與庫存皆為最新即時狀態。
-            </p>
+            <ul class="text-xs text-brand-900/80 mt-1.5 space-y-1 leading-relaxed">
+              <li>● 自取/外送(滿額)/黑貓配送(宅配到家)</li>
+              <li>● 店內付款/黑貓貨到付款/7-11取貨</li>
+              <li>● 歡迎截圖代找時令蔬果</li>
+            </ul>
             <div class="mt-3 flex flex-wrap items-center gap-2">
               <a href="https://line.me/ti/p/~0932780343" target="_blank" rel="noopener noreferrer"
                 class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[#06C755] hover:bg-[#05b34c] active:scale-95 text-white text-xs font-bold shadow-sm transition">
                 <i class="fa-brands fa-line text-base"></i>
                 <span>任何問題加line</span>
               </a>
-              <button id="openLineQrBtn" type="button"
-                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-brand-50 active:scale-95 text-brand-900 border border-brand-200 text-xs font-bold shadow-sm transition">
-                <i class="fa-solid fa-qrcode text-brand-600"></i>
-                <span>行動條碼</span>
-              </button>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 限時特價區 -->
-      <div id="specialsSection" class="hidden space-y-2.5">
-        <div class="flex items-center justify-between px-0.5">
-          <h3 class="text-sm font-bold text-red-600 flex items-center gap-1.5">
-            <i class="fa-solid fa-fire"></i> 限時特價區
-          </h3>
-          <span class="text-[11px] text-red-500 font-semibold bg-red-50 px-2 py-0.5 rounded-full border border-red-100">超值優惠</span>
+      <!-- 商品頁暫停顯示提示（當管理後台關閉商品頁面時顯示） -->
+      <div id="productPageHiddenNotice" class="hidden text-center py-12 px-4 bg-amber-50/70 rounded-2xl border border-amber-200 space-y-2">
+        <p class="text-3xl">⏸️</p>
+        <p class="text-sm font-bold text-brand-900">今日商品選購頁面暫時關閉中</p>
+        <p class="text-xs text-gray-600 leading-relaxed">
+          店家目前正在整理今日鮮果與庫存，請稍後再回來查看，或點選上方「任何問題加line」與我們聯繫。
+        </p>
+      </div>
+
+      <!-- 商品選購區容器（可由管理後台一鍵隱藏 / 打開） -->
+      <div id="customerCatalogContainer" class="space-y-4">
+        <!-- 限時特價區 -->
+        <div id="specialsSection" class="hidden space-y-2.5">
+          <div class="flex items-center justify-between px-0.5">
+            <h3 class="text-sm font-bold text-red-600 flex items-center gap-1.5">
+              <i class="fa-solid fa-fire"></i> 限時特價區
+            </h3>
+            <span class="text-[11px] text-red-500 font-semibold bg-red-50 px-2 py-0.5 rounded-full border border-red-100">超值優惠</span>
+          </div>
+          <div id="specialProductList" class="grid grid-cols-1 gap-3"></div>
         </div>
-        <div id="specialProductList" class="grid grid-cols-1 gap-3"></div>
-      </div>
 
-      <!-- 商品清單標題與統計 -->
-      <div class="flex items-center justify-between px-0.5">
-        <h3 class="text-sm font-bold text-brand-900 flex items-center gap-1.5">
-          <i class="fa-solid fa-basket-shopping text-brand-600"></i> 今日鮮果菜單
-        </h3>
-        <span id="productCountText" class="text-xs text-gray-500">載入中...</span>
-      </div>
+        <!-- 商品清單標題與統計 -->
+        <div class="flex items-center justify-between px-0.5">
+          <h3 class="text-sm font-bold text-brand-900 flex items-center gap-1.5">
+            <i class="fa-solid fa-basket-shopping text-brand-600"></i> 今日鮮果菜單
+          </h3>
+          <span id="productCountText" class="text-xs text-gray-500">載入中...</span>
+        </div>
 
-      <!-- 載入中骨架 -->
-      <div id="productLoading" class="grid grid-cols-1 gap-3">
-        <div class="h-28 rounded-2xl bg-brand-50/70 animate-pulse border border-brand-100"></div>
-        <div class="h-28 rounded-2xl bg-brand-50/70 animate-pulse border border-brand-100"></div>
-        <div class="h-28 rounded-2xl bg-brand-50/70 animate-pulse border border-brand-100"></div>
-      </div>
+        <!-- 載入中骨架 -->
+        <div id="productLoading" class="grid grid-cols-1 gap-3">
+          <div class="h-28 rounded-2xl bg-brand-50/70 animate-pulse border border-brand-100"></div>
+          <div class="h-28 rounded-2xl bg-brand-50/70 animate-pulse border border-brand-100"></div>
+          <div class="h-28 rounded-2xl bg-brand-50/70 animate-pulse border border-brand-100"></div>
+        </div>
 
-      <!-- 商品列表容器 -->
-      <div id="productList" class="grid grid-cols-1 gap-3 hidden"></div>
+        <!-- 商品列表容器 -->
+        <div id="productList" class="grid grid-cols-1 gap-3 hidden"></div>
 
-      <!-- 空狀態 -->
-      <div id="emptyProductsMsg" class="hidden text-center py-12 bg-brand-50/40 rounded-2xl border border-dashed border-brand-200">
-        <p class="text-3xl mb-2">🍉</p>
-        <p class="text-sm font-semibold text-brand-900">目前尚無上架商品</p>
-        <p class="text-xs text-gray-500 mt-1">請稍後再回來看看，或聯絡店家確認今日菜單。</p>
+        <!-- 空狀態 -->
+        <div id="emptyProductsMsg" class="hidden text-center py-12 bg-brand-50/40 rounded-2xl border border-dashed border-brand-200">
+          <p class="text-3xl mb-2">🍉</p>
+          <p class="text-sm font-semibold text-brand-900">目前尚無上架商品</p>
+          <p class="text-xs text-gray-500 mt-1">請稍後再回來看看，或聯絡店家確認今日菜單。</p>
+        </div>
       </div>
     </section>
 
     <!-- ==================== 管理後台視圖 ==================== -->
     <section id="adminView" class="hidden space-y-4">
+      <!-- 商品頁面開關控制卡片（一鍵隱藏 / 打開商品頁面） -->
+      <div class="bg-white rounded-2xl border border-brand-100 p-3.5 shadow-sm flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="text-xs font-bold text-brand-900">顧客端商品頁面狀態</span>
+            <span id="storefrontStatusBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-100 text-brand-700">已開啟</span>
+          </div>
+          <p id="storefrontStatusDesc" class="text-[11px] text-gray-500 mt-0.5">
+            目前顧客可正常瀏覽並選購商品；若需暫停接單可隱藏商品頁面。
+          </p>
+        </div>
+        <button id="toggleStorefrontBtn" type="button"
+          class="shrink-0 px-3 py-2 rounded-xl text-xs font-bold border transition active:scale-95 bg-amber-50 border-amber-200 text-amber-800 hover:bg-amber-100">
+          <i class="fa-solid fa-eye-slash mr-1"></i>隱藏商品頁面
+        </button>
+      </div>
+
       <!-- 後台子分頁切換 -->
       <div class="grid grid-cols-3 gap-1.5 p-1 bg-brand-50 rounded-2xl border border-brand-100">
         <button type="button" data-admin-tab="products"
@@ -201,7 +227,7 @@
         <div class="flex items-center justify-between">
           <div>
             <h3 class="text-sm font-bold text-brand-900">水果商品管理</h3>
-            <p class="text-[11px] text-gray-500">修改價格或售完狀態後，顧客端立即同步更新。</p>
+            <p class="text-[11px] text-gray-500">可設定多個款式、簡單介紹與售完狀態，顧客端立即同步。</p>
           </div>
           <button id="openAddProductBtn" type="button"
             class="px-3 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-sm active:scale-95 transition flex items-center gap-1.5">
@@ -241,11 +267,18 @@
               <i class="fa-solid fa-cloud-arrow-up"></i>
             </div>
             <div>
-              <h3 class="text-sm font-bold text-brand-900">Google Sheets 即時同步設定</h3>
+              <h3 class="text-sm font-bold text-brand-900">Google Sheets 與外送滿額設定</h3>
               <p class="text-xs text-gray-500 mt-0.5 leading-relaxed">
-                貼上您的 Google Apps Script 網路應用程式網址（Web App URL）。顧客送出訂單時，系統會同時存入本網站資料庫與您的 Google 試算表。
+                可設定外送滿額門檻（例如滿 500 元外送）與 Google Apps Script 網址。顧客送出訂單時，系統會同時存入本網站資料庫與您的 Google 試算表。
               </p>
             </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="deliveryMinAmountInput" class="block text-xs font-semibold text-brand-900">外送滿額門檻（NT$）</label>
+            <input id="deliveryMinAmountInput" type="number" min="0" step="10" placeholder="500"
+              class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500" />
+            <p class="text-[10px] text-gray-400">設為 0 表示不限金額皆可外送；預設為 500 元。</p>
           </div>
 
           <div class="space-y-1.5">
@@ -383,18 +416,20 @@
           </div>
 
           <div>
-            <label for="pickupMethod" class="block text-xs font-semibold text-brand-900 mb-1">取貨方式 <span class="text-red-500">*</span></label>
+            <label for="pickupMethod" class="block text-xs font-semibold text-brand-900 mb-1">取貨 / 配送方式 <span class="text-red-500">*</span></label>
             <select id="pickupMethod" required
               class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
-              <option value="到店自取">到店自取</option>
-              <option value="面交">面交</option>
-              <option value="宅配">宅配</option>
+              <option value="自取（店內付款）">自取（店內付款）</option>
+              <option value="外送（滿額）">外送（滿額）</option>
+              <option value="黑貓配送（宅配到家／黑貓貨到付款）">黑貓配送（宅配到家／黑貓貨到付款）</option>
+              <option value="7-11取貨">7-11取貨</option>
             </select>
+            <p id="deliveryThresholdHint" class="hidden mt-1.5 text-[11px] px-2.5 py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 font-medium"></p>
           </div>
 
           <div>
-            <label for="orderNote" class="block text-xs font-semibold text-brand-900 mb-1">備註（選填）</label>
-            <textarea id="orderNote" rows="2" placeholder="例如：預計下午5點取貨、水果要偏甜或偏脆..."
+            <label for="orderNote" class="block text-xs font-semibold text-brand-900 mb-1">備註 / 地址或 7-11 門市（選填）</label>
+            <textarea id="orderNote" rows="2" placeholder="請填寫收件地址、7-11 門市名稱或取貨／付款備註..."
               class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 resize-none"></textarea>
           </div>
 
@@ -474,7 +509,7 @@
     </div>
   </div>
 
-  <!-- ==================== 新增 / 編輯商品 Modal ==================== -->
+  <!-- ==================== 新增 / 編輯商品 Modal（支援多款式與簡單介紹） ==================== -->
   <div id="productFormModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
     <div id="productFormBackdrop" class="absolute inset-0 bg-black/50 backdrop-blur-[2px]"></div>
     <div class="relative w-full max-w-sm bg-white rounded-3xl shadow-2xl p-5 space-y-3.5 animate-fade-in max-h-[90vh] overflow-y-auto">
@@ -494,22 +529,23 @@
             class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
         </div>
 
-        <div class="grid grid-cols-3 gap-2">
-          <div>
-            <label for="prodSize" class="block text-xs font-semibold text-brand-900 mb-1">尺寸</label>
-            <input id="prodSize" type="text" placeholder="例如：大果"
-              class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+        <div>
+          <label for="prodDesc" class="block text-xs font-semibold text-brand-900 mb-1">簡單介紹（自填）</label>
+          <textarea id="prodDesc" rows="2" placeholder="例如：果肉細緻香甜、產地現採直送，適合冰涼後享用..."
+            class="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500 resize-none"></textarea>
+        </div>
+
+        <!-- 多款式設定區 -->
+        <div class="space-y-2 p-3 rounded-2xl bg-brand-50/70 border border-brand-100">
+          <div class="flex items-center justify-between">
+            <label class="block text-xs font-bold text-brand-900">商品款式與價格 <span class="text-red-500">*</span></label>
+            <button id="addVariantRowBtn" type="button"
+              class="px-2.5 py-1 rounded-lg bg-white border border-brand-200 text-brand-700 text-[11px] font-bold hover:bg-brand-100 transition flex items-center gap-1">
+              <i class="fa-solid fa-plus text-[10px]"></i> 新增款式
+            </button>
           </div>
-          <div>
-            <label for="prodSpec" class="block text-xs font-semibold text-brand-900 mb-1">規格 <span class="text-red-500">*</span></label>
-            <input id="prodSpec" type="text" required placeholder="例如：2斤/袋"
-              class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
-          </div>
-          <div>
-            <label for="prodPrice" class="block text-xs font-semibold text-brand-900 mb-1">價錢 (NT$) <span class="text-red-500">*</span></label>
-            <input id="prodPrice" type="number" min="1" required placeholder="220"
-              class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
-          </div>
+          <div id="variantRowsContainer" class="space-y-2"></div>
+          <p class="text-[10px] text-gray-500">可新增多個款式（例如：2斤裝 NT$220、5斤禮盒 NT$520），顧客下單時可直接點選。</p>
         </div>
 
         <div class="space-y-2">
@@ -573,33 +609,6 @@
     </div>
   </div>
 
-  <!-- ==================== LINE 行動條碼 Modal ==================== -->
-  <div id="lineQrModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
-    <div id="lineQrBackdrop" class="absolute inset-0 bg-black/50 backdrop-blur-[2px]"></div>
-    <div class="relative w-full max-w-xs bg-white rounded-3xl shadow-2xl p-5 space-y-3.5 text-center animate-fade-in">
-      <div class="flex items-center justify-between">
-        <h3 class="text-sm font-bold text-brand-900 flex items-center gap-1.5">
-          <i class="fa-brands fa-line text-[#06C755] text-base"></i> 老闆 LINE 行動條碼
-        </h3>
-        <button id="closeLineQrBtn" type="button" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-      <div class="p-3 rounded-2xl bg-brand-50/60 border border-brand-100 flex items-center justify-center">
-        <img src="https://placehold.co/240x240/ffffff/06C755?text=LINE+QR+Code"
-          onerror="this.src='https://placehold.co/240x240/ffffff/06C755?text=LINE+QR+Code'"
-          alt="老闆 LINE 行動條碼" class="w-48 h-48 rounded-xl object-contain bg-white" />
-      </div>
-      <p class="text-[11px] text-gray-500 leading-relaxed">
-        可使用 LINE「行動條碼」掃描此畫面加入好友，或直接點選「任何問題加line」按鈕。
-      </p>
-      <button id="closeLineQrBottomBtn" type="button"
-        class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition">
-        關閉
-      </button>
-    </div>
-  </div>
-
   <!-- Toast 輕提示 -->
   <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-opacity duration-200">
     <div id="toastInner" class="px-4 py-2 rounded-full bg-brand-900 text-white text-xs font-semibold shadow-lg whitespace-nowrap">
@@ -610,7 +619,7 @@
   <!-- ==================== Firebase 與主要應用程式邏輯 ==================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // 全域變數設定
@@ -618,14 +627,16 @@
     const hasFirebaseConfig = typeof __firebase_config !== 'undefined';
     const fallbackImage = 'https://placehold.co/240x240/f0fdf4/15803d?text=Fresh+Fruit';
 
-    // 預設初始商品資料
+    // 預設初始商品資料（支援 variants 多款式與 description 簡單介紹）
     const INITIAL_PRODUCTS = [
       {
         id: 'mango-tw',
         name: '台灣愛文芒果',
-        size: '大果',
-        spec: '2斤/袋',
-        price: 220,
+        description: '果肉飽滿香甜、纖維細緻，每日現採直送。',
+        variants: [
+          { id: 'v-mango-1', label: '2斤/袋', price: 220 },
+          { id: 'v-mango-2', label: '5斤/禮盒', price: 520 }
+        ],
         isSpecial: true,
         image: 'https://placehold.co/240x240/fef3c7/b45309?text=%F0%9F%A5%AD+%E6%84%9B%E6%96%87%E8%8A%92%E6%9E%9C',
         soldOut: false,
@@ -634,9 +645,11 @@
       {
         id: 'fuji-apple',
         name: '富士蘋果',
-        size: '特選',
-        spec: '5顆/盒',
-        price: 280,
+        description: '果肉清脆多汁、甜度高，送禮自用都合適。',
+        variants: [
+          { id: 'v-apple-1', label: '5顆/盒', price: 280 },
+          { id: 'v-apple-2', label: '10顆/箱', price: 540 }
+        ],
         isSpecial: false,
         image: 'https://placehold.co/240x240/fee2e2/b91c1c?text=%F0%9F%8D%8E+%E5%AF%8C%E5%A3%AB%E8%98%8B%E6%9E%9C',
         soldOut: false,
@@ -645,9 +658,10 @@
       {
         id: 'green-grape',
         name: '無籽綠葡萄',
-        size: '中果',
-        spec: '1斤/盒',
-        price: 190,
+        description: '免吐籽超方便，咬下爽脆帶清甜果香。',
+        variants: [
+          { id: 'v-ggrape-1', label: '1斤/盒', price: 190 }
+        ],
         isSpecial: false,
         image: 'https://placehold.co/240x240/dcfce7/15803d?text=%F0%9F%8D%87+%E7%84%A1%E7%B1%BD%E7%B6%A0%E8%91%A1%E8%90%84',
         soldOut: false,
@@ -656,9 +670,11 @@
       {
         id: 'kyoho-grape',
         name: '彰化巨峰葡萄',
-        size: '大果',
-        spec: '1台斤',
-        price: 150,
+        description: '紫黑果粒飽滿，濃郁葡萄香氣令人回味。',
+        variants: [
+          { id: 'v-kgrape-1', label: '1台斤/盒', price: 150 },
+          { id: 'v-kgrape-2', label: '2台斤/提盒', price: 290 }
+        ],
         isSpecial: false,
         image: 'https://placehold.co/240x240/f3e8ff/6b21a8?text=%F0%9F%8D%87+%E5%B7%A8%E5%B3%B0%E8%91%A1%E8%90%84',
         soldOut: true,
@@ -667,9 +683,11 @@
       {
         id: 'cherry-tomato',
         name: '嘉義玉女小番茄',
-        size: '嚴選',
-        spec: '1盒600g',
-        price: 160,
+        description: '皮薄多汁、酸甜平衡，當季人氣點心首選。',
+        variants: [
+          { id: 'v-tomato-1', label: '1盒600g', price: 160 },
+          { id: 'v-tomato-2', label: '2盒組1200g', price: 300 }
+        ],
         isSpecial: true,
         image: 'https://placehold.co/240x240/ffedd5/c2410c?text=%F0%9F%8D%85+%E7%8E%89%E5%A5%B3%E5%B0%8F%E7%95%AA%E8%8C%84',
         soldOut: false,
@@ -683,12 +701,109 @@
     let currentUser = null;
     let products = [];
     let orders = [];
-    let cart = {}; // { [productId]: quantity }
+    let cart = {}; // { [cartKey]: quantity }，其中 cartKey 為 `${productId}::${variantId}`
+    let selectedVariantByProduct = {}; // { [productId]: variantId }
     let gasWebhookUrl = '';
+    let isProductPageHidden = false;
+    let deliveryMinAmount = 500;
     let isAdmin = false;
     let isAdminAuthenticated = false;
     let pendingDeleteId = null;
     let lastSuccessOrderText = '';
+
+    // 同步顧客端「商品頁面隱藏 / 打開」與「外送滿額門檻」顯示
+    function applyStorefrontSettingsUI() {
+      const catalogEl = document.getElementById('customerCatalogContainer');
+      const hiddenNoticeEl = document.getElementById('productPageHiddenNotice');
+      const cartBarEl = document.getElementById('floatingCartBar');
+      const badgeEl = document.getElementById('storefrontStatusBadge');
+      const descEl = document.getElementById('storefrontStatusDesc');
+      const toggleBtn = document.getElementById('toggleStorefrontBtn');
+
+      if (isProductPageHidden) {
+        catalogEl.classList.add('hidden');
+        hiddenNoticeEl.classList.remove('hidden');
+        cartBarEl.classList.add('hidden');
+        closeCartDrawer();
+      } else {
+        catalogEl.classList.remove('hidden');
+        hiddenNoticeEl.classList.add('hidden');
+        if (!isAdmin) {
+          cartBarEl.classList.remove('hidden');
+        }
+      }
+
+      if (badgeEl && descEl && toggleBtn) {
+        if (isProductPageHidden) {
+          badgeEl.textContent = '已隱藏';
+          badgeEl.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-700';
+          descEl.textContent = '目前顧客端已隱藏商品選購區；點選右側按鈕可立即重新打開。';
+          toggleBtn.className = 'shrink-0 px-3 py-2 rounded-xl text-xs font-bold border transition active:scale-95 bg-brand-600 border-brand-600 text-white hover:bg-brand-700';
+          toggleBtn.innerHTML = '<i class="fa-solid fa-eye mr-1"></i>打開商品頁面';
+        } else {
+          badgeEl.textContent = '已開啟';
+          badgeEl.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-100 text-brand-700';
+          descEl.textContent = '目前顧客可正常瀏覽並選購商品；若需暫停接單可隱藏商品頁面。';
+          toggleBtn.className = 'shrink-0 px-3 py-2 rounded-xl text-xs font-bold border transition active:scale-95 bg-amber-50 border-amber-200 text-amber-800 hover:bg-amber-100';
+          toggleBtn.innerHTML = '<i class="fa-solid fa-eye-slash mr-1"></i>隱藏商品頁面';
+        }
+      }
+
+      updateDeliveryHint();
+    }
+
+    function updateDeliveryHint() {
+      const pickupSelect = document.getElementById('pickupMethod');
+      const hintEl = document.getElementById('deliveryThresholdHint');
+      if (!pickupSelect || !hintEl) return;
+
+      if (pickupSelect.value === '外送（滿額）') {
+        const items = getCartItems();
+        const totalAmount = items.reduce((sum, i) => sum + i.price * i.qty, 0);
+        if (deliveryMinAmount <= 0) {
+          hintEl.textContent = '目前外送不限滿額門檻，請於下方備註填寫外送地址。';
+        } else if (totalAmount >= deliveryMinAmount) {
+          hintEl.textContent = `已達外送滿額門檻（滿 NT$${deliveryMinAmount}），目前小計 NT$${totalAmount}，請於備註填寫外送地址。`;
+        } else {
+          hintEl.textContent = `外送需滿 NT$${deliveryMinAmount}（目前小計 NT$${totalAmount}，還差 NT$${deliveryMinAmount - totalAmount}）；送出時仍會依您填寫的資訊記錄，請於備註填寫外送地址。`;
+        }
+        hintEl.classList.remove('hidden');
+      } else {
+        hintEl.classList.add('hidden');
+      }
+    }
+
+    // 正規化商品資料（相容舊版 spec/price 或新版 variants）
+    function normalizeProduct(raw) {
+      const variants = Array.isArray(raw.variants) && raw.variants.length > 0
+        ? raw.variants.map((v, idx) => ({
+            id: v.id || `var-${idx + 1}`,
+            label: String(v.label || raw.spec || '標準款'),
+            price: Number(v.price ?? raw.price ?? 0)
+          }))
+        : [
+            {
+              id: 'var-default',
+              label: String(raw.spec || '標準款'),
+              price: Number(raw.price ?? 0)
+            }
+          ];
+
+      return {
+        ...raw,
+        description: String(raw.description || '').trim(),
+        variants
+      };
+    }
+
+    function getActiveVariant(product) {
+      const chosenId = selectedVariantByProduct[product.id];
+      return product.variants.find((v) => v.id === chosenId) || product.variants[0];
+    }
+
+    function makeCartKey(productId, variantId) {
+      return `${productId}::${variantId}`;
+    }
 
     // 顯示今日日期
     function formatToday() {
@@ -762,8 +877,7 @@
       document.getElementById('todayDateDisplay').textContent = formatToday();
 
       if (!hasFirebaseConfig) {
-        // 若環境無雲端設定，使用記憶體示範模式確保所有操作仍可互動
-        products = [...INITIAL_PRODUCTS];
+        products = INITIAL_PRODUCTS.map(normalizeProduct);
         renderAll();
         return;
       }
@@ -787,7 +901,7 @@
         subscribeRealtimeData();
       } catch (error) {
         console.error('初始化失敗:', error);
-        products = [...INITIAL_PRODUCTS];
+        products = INITIAL_PRODUCTS.map(normalizeProduct);
         renderAll();
         showToast('目前以離線示範模式執行', true);
       }
@@ -818,17 +932,18 @@
         (snapshot) => {
           const list = [];
           snapshot.forEach((docSnap) => {
-            list.push({ id: docSnap.id, ...docSnap.data() });
+            list.push(normalizeProduct({ id: docSnap.id, ...docSnap.data() }));
           });
-          // 在 JS 記憶體排序
           list.sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || String(a.name).localeCompare(String(b.name)));
           products = list;
 
-          // 若某商品被設為售完或刪除，自動從購物車移除
-          Object.keys(cart).forEach((pid) => {
+          // 若某商品被設為售完或刪除，或款式不存在，自動從購物車移除
+          Object.keys(cart).forEach((ckey) => {
+            const [pid, vid] = ckey.split('::');
             const p = products.find((x) => x.id === pid);
-            if (!p || p.soldOut) {
-              delete cart[pid];
+            const hasVariant = p && p.variants.some((v) => v.id === vid);
+            if (!p || p.soldOut || !hasVariant) {
+              delete cart[ckey];
             }
           });
 
@@ -847,7 +962,6 @@
           snapshot.forEach((docSnap) => {
             list.push({ id: docSnap.id, ...docSnap.data() });
           });
-          // 依建立時間由新到舊排序
           list.sort((a, b) => (b.timestamp ?? 0) - (a.timestamp ?? 0));
           orders = list;
           renderAdminOrders();
@@ -857,19 +971,29 @@
         }
       );
 
-      // 設定監聽（Google Sheets Webhook URL）
+      // 設定監聽（Google Sheets Webhook URL、商品頁開關、外送滿額）
       onSnapshot(
         getSettingsDoc(),
         (docSnap) => {
           if (docSnap.exists()) {
-            gasWebhookUrl = docSnap.data().gasUrl || '';
+            const data = docSnap.data();
+            gasWebhookUrl = data.gasUrl || '';
+            isProductPageHidden = Boolean(data.isProductPageHidden);
+            deliveryMinAmount = data.deliveryMinAmount !== undefined ? Number(data.deliveryMinAmount) : 500;
           } else {
             gasWebhookUrl = '';
+            isProductPageHidden = false;
+            deliveryMinAmount = 500;
           }
           const input = document.getElementById('gasUrlInput');
           if (input && document.activeElement !== input) {
             input.value = gasWebhookUrl;
           }
+          const minInput = document.getElementById('deliveryMinAmountInput');
+          if (minInput && document.activeElement !== minInput) {
+            minInput.value = deliveryMinAmount;
+          }
+          applyStorefrontSettingsUI();
         },
         (err) => {
           console.error('監聽設定錯誤:', err);
@@ -882,6 +1006,7 @@
       renderAdminProducts();
       renderCartUI();
       renderAdminOrders();
+      applyStorefrontSettingsUI();
     }
 
     // 渲染顧客端商品列表
@@ -898,17 +1023,37 @@
       countText.textContent = `共 ${products.length} 項（${availableCount} 項供應中）`;
 
       const renderCard = (p, isSpecialCard = false) => {
-        const qty = cart[p.id] || 0;
+        const activeVar = getActiveVariant(p);
+        const ckey = makeCartKey(p.id, activeVar.id);
+        const qty = cart[ckey] || 0;
         const imgUrl = p.image && p.image.trim() ? p.image : fallbackImage;
         const soldOut = Boolean(p.soldOut);
-        const sizeBadge = p.size ? `<span class="inline-block px-1.5 py-0.5 mr-1 rounded bg-brand-50 text-brand-700 text-[10px] font-semibold border border-brand-100">${escapeHtml(p.size)}</span>` : '';
+
+        const variantButtonsHtml = p.variants
+          .map((v) => {
+            const isSelected = v.id === activeVar.id;
+            const itemInCartCount = cart[makeCartKey(p.id, v.id)] || 0;
+            return `
+              <button type="button" data-select-variant="${escapeHtml(p.id)}" data-variant-id="${escapeHtml(v.id)}"
+                class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition flex items-center gap-1 ${
+                  isSelected
+                    ? (isSpecialCard ? 'bg-red-600 text-white border-red-600 shadow-sm' : 'bg-brand-600 text-white border-brand-600 shadow-sm')
+                    : 'bg-brand-50/70 text-brand-900 border-brand-200 hover:bg-brand-100'
+                }">
+                <span>${escapeHtml(v.label)}</span>
+                <span class="opacity-90">NT$${Number(v.price)}</span>
+                ${itemInCartCount > 0 ? `<span class="ml-0.5 px-1.5 py-0.2 rounded-full bg-amber-300 text-brand-900 text-[10px] font-bold">×${itemInCartCount}</span>` : ''}
+              </button>
+            `;
+          })
+          .join('');
 
         return `
           <article class="bg-white rounded-2xl border ${
             soldOut ? 'border-gray-200 opacity-85' : isSpecialCard ? 'border-red-200 bg-gradient-to-r from-red-50/40 to-white' : 'border-brand-100'
-          } p-3 shadow-sm flex gap-3 items-center transition">
+          } p-3 shadow-sm flex gap-3 items-start transition">
             <!-- 商品圖片 -->
-            <div class="relative w-24 h-24 rounded-xl overflow-hidden shrink-0 bg-brand-50 border border-brand-100/60">
+            <div class="relative w-24 h-24 rounded-xl overflow-hidden shrink-0 bg-brand-50 border border-brand-100/60 mt-0.5">
               <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(p.name)}"
                 onerror="this.src='${fallbackImage}'"
                 class="w-full h-full object-cover ${soldOut ? 'grayscale opacity-70' : ''}" />
@@ -923,17 +1068,19 @@
             </div>
 
             <!-- 商品資訊 -->
-            <div class="flex-1 min-w-0 flex flex-col justify-between self-stretch py-0.5">
+            <div class="flex-1 min-w-0 flex flex-col justify-between self-stretch">
               <div>
                 <h4 class="text-sm font-bold text-brand-900 leading-snug truncate">${escapeHtml(p.name)}</h4>
-                <p class="text-xs text-gray-500 mt-1 flex items-center flex-wrap gap-y-0.5">
-                  ${sizeBadge}<span>規格：${escapeHtml(p.spec)}</span>
-                </p>
+                ${p.description ? `<p class="text-[11px] text-gray-600 mt-0.5 leading-snug line-clamp-2">${escapeHtml(p.description)}</p>` : ''}
+                <div class="flex flex-wrap gap-1.5 mt-2">
+                  ${variantButtonsHtml}
+                </div>
               </div>
 
-              <div class="flex items-end justify-between gap-2 mt-2">
+              <div class="flex items-end justify-between gap-2 mt-2.5 pt-1">
                 <div class="${isSpecialCard ? 'text-red-600' : 'text-brand-600'} font-bold leading-none">
-                  <span class="text-[11px] font-semibold">NT$</span><span class="text-lg">${Number(p.price)}</span>
+                  <span class="text-[10px] text-gray-500 font-medium block mb-0.5">${escapeHtml(activeVar.label)}</span>
+                  <span class="text-[11px] font-semibold">NT$</span><span class="text-lg">${Number(activeVar.price)}</span>
                 </div>
 
                 ${soldOut ? `
@@ -942,18 +1089,18 @@
                     已售完
                   </button>
                 ` : qty === 0 ? `
-                  <button type="button" data-action="add" data-id="${escapeHtml(p.id)}"
+                  <button type="button" data-action="add" data-ckey="${escapeHtml(ckey)}"
                     class="px-3.5 py-2 rounded-xl ${isSpecialCard ? 'bg-red-600 hover:bg-red-700' : 'bg-brand-600 hover:bg-brand-700'} active:scale-95 text-white text-xs font-semibold shadow-sm transition flex items-center gap-1">
                     <i class="fa-solid fa-plus text-[10px]"></i> 加入購物車
                   </button>
                 ` : `
                   <div class="flex items-center gap-1.5 bg-brand-50 rounded-xl p-1 border border-brand-200">
-                    <button type="button" data-action="dec" data-id="${escapeHtml(p.id)}"
+                    <button type="button" data-action="dec" data-ckey="${escapeHtml(ckey)}"
                       class="w-7 h-7 rounded-lg bg-white text-brand-900 shadow-sm flex items-center justify-center active:scale-90 transition">
                       <i class="fa-solid fa-minus text-[10px]"></i>
                     </button>
                     <span class="w-6 text-center text-xs font-bold text-brand-900">${qty}</span>
-                    <button type="button" data-action="inc" data-id="${escapeHtml(p.id)}"
+                    <button type="button" data-action="inc" data-ckey="${escapeHtml(ckey)}"
                       class="w-7 h-7 rounded-lg bg-brand-600 text-white shadow-sm flex items-center justify-center active:scale-90 transition">
                       <i class="fa-solid fa-plus text-[10px]"></i>
                     </button>
@@ -985,24 +1132,39 @@
       listEl.innerHTML = products.map((p) => renderCard(p, false)).join('');
     }
 
+    // 取得購物車中所有有效項目
+    function getCartItems() {
+      const items = [];
+      Object.entries(cart).forEach(([ckey, qty]) => {
+        if (qty <= 0) return;
+        const [pid, vid] = ckey.split('::');
+        const p = products.find((x) => x.id === pid);
+        if (!p || p.soldOut) return;
+        const v = p.variants.find((x) => x.id === vid);
+        if (!v) return;
+        items.push({
+          ckey,
+          productId: p.id,
+          variantId: v.id,
+          name: p.name,
+          variantLabel: v.label,
+          price: Number(v.price),
+          qty
+        });
+      });
+      return items;
+    }
+
     // 渲染購物車與底部浮動條
     function renderCartUI() {
-      let totalQty = 0;
-      let totalAmount = 0;
-      const items = [];
-
-      Object.entries(cart).forEach(([pid, qty]) => {
-        const p = products.find((x) => x.id === pid);
-        if (p && !p.soldOut && qty > 0) {
-          totalQty += qty;
-          totalAmount += Number(p.price) * qty;
-          items.push({ ...p, qty });
-        }
-      });
+      const items = getCartItems();
+      const totalQty = items.reduce((sum, i) => sum + i.qty, 0);
+      const totalAmount = items.reduce((sum, i) => sum + i.price * i.qty, 0);
 
       document.getElementById('cartBadgeCount').textContent = totalQty;
       document.getElementById('cartTotalText').textContent = `NT$${totalAmount}`;
       document.getElementById('drawerTotalText').textContent = `NT$${totalAmount}`;
+      updateDeliveryHint();
 
       const listEl = document.getElementById('cartItemsList');
       const emptyEl = document.getElementById('cartEmptyState');
@@ -1022,16 +1184,16 @@
             (item) => `
           <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-gray-50 border border-gray-100">
             <div class="min-w-0 flex-1">
-              <p class="text-sm font-bold text-brand-900 truncate">${escapeHtml(item.name)}</p>
-              <p class="text-xs text-gray-500">NT$${Number(item.price)} / ${escapeHtml(item.spec)}</p>
+              <p class="text-sm font-bold text-brand-900 truncate">${escapeHtml(item.name)} <span class="text-xs font-semibold text-brand-700">(${escapeHtml(item.variantLabel)})</span></p>
+              <p class="text-xs text-gray-500">NT$${Number(item.price)} / 款</p>
             </div>
             <div class="flex items-center gap-1.5">
-              <button type="button" data-action="dec" data-id="${escapeHtml(item.id)}"
+              <button type="button" data-action="dec" data-ckey="${escapeHtml(item.ckey)}"
                 class="w-7 h-7 rounded-lg bg-white border border-gray-200 text-gray-700 flex items-center justify-center active:scale-90">
                 <i class="fa-solid fa-minus text-[10px]"></i>
               </button>
               <span class="w-6 text-center text-xs font-bold text-brand-900">${item.qty}</span>
-              <button type="button" data-action="inc" data-id="${escapeHtml(item.id)}"
+              <button type="button" data-action="inc" data-ckey="${escapeHtml(item.ckey)}"
                 class="w-7 h-7 rounded-lg bg-brand-600 text-white flex items-center justify-center active:scale-90">
                 <i class="fa-solid fa-plus text-[10px]"></i>
               </button>
@@ -1055,6 +1217,7 @@
         .map((p) => {
           const soldOut = Boolean(p.soldOut);
           const imgUrl = p.image && p.image.trim() ? p.image : fallbackImage;
+          const variantsSummary = p.variants.map((v) => `${v.label} NT$${Number(v.price)}`).join(' / ');
           return `
             <div class="bg-white rounded-2xl border border-brand-100 p-3 shadow-sm flex flex-col gap-2.5">
               <div class="flex items-center gap-3">
@@ -1068,7 +1231,8 @@
                       soldOut ? 'bg-gray-200 text-gray-600' : 'bg-brand-100 text-brand-700'
                     }">${soldOut ? '已售完' : '供應中'}</span>
                   </div>
-                  <p class="text-xs text-gray-500 mt-0.5">${p.size ? escapeHtml(p.size) + '・' : ''}${escapeHtml(p.spec)}・<span class="font-bold ${p.isSpecial ? 'text-red-600' : 'text-brand-600'}">NT$${Number(p.price)}</span></p>
+                  ${p.description ? `<p class="text-[11px] text-gray-600 mt-0.5 truncate">${escapeHtml(p.description)}</p>` : ''}
+                  <p class="text-xs font-bold ${p.isSpecial ? 'text-red-600' : 'text-brand-600'} mt-0.5 truncate">${escapeHtml(variantsSummary)}</p>
                 </div>
               </div>
 
@@ -1147,17 +1311,20 @@
         .join('');
     }
 
-    // 購物車數量調整
-    function updateCartQty(productId, delta) {
-      const p = products.find((x) => x.id === productId);
+    // 購物車數量調整（依 cartKey = productId::variantId）
+    function updateCartQtyByKey(ckey, delta) {
+      const [pid, vid] = ckey.split('::');
+      const p = products.find((x) => x.id === pid);
       if (!p || p.soldOut) return;
+      const v = p.variants.find((x) => x.id === vid);
+      if (!v) return;
 
-      const current = cart[productId] || 0;
+      const current = cart[ckey] || 0;
       const next = current + delta;
       if (next <= 0) {
-        delete cart[productId];
+        delete cart[ckey];
       } else {
-        cart[productId] = next;
+        cart[ckey] = next;
       }
       renderCustomerProducts();
       renderCartUI();
@@ -1186,7 +1353,7 @@
     function setAdminMode(enable) {
       isAdmin = enable;
       document.getElementById('customerView').classList.toggle('hidden', enable);
-      document.getElementById('floatingCartBar').classList.toggle('hidden', enable);
+      document.getElementById('floatingCartBar').classList.toggle('hidden', enable || isProductPageHidden);
       document.getElementById('adminView').classList.toggle('hidden', !enable);
 
       const textEl = document.getElementById('toggleModeText');
@@ -1211,7 +1378,7 @@
         o.orderNumber,
         o.createdAt,
         o.customerName,
-        `="${o.customerPhone}"`, // 保留電話開頭的 0
+        `="${o.customerPhone}"`,
         o.pickupMethod,
         o.itemsText,
         o.totalAmount,
@@ -1237,15 +1404,61 @@
       showToast('CSV 匯出成功！');
     }
 
+    // 渲染商品表單中的「多款式」輸入列
+    function renderVariantRows(variantsList) {
+      const container = document.getElementById('variantRowsContainer');
+      const list = Array.isArray(variantsList) && variantsList.length > 0
+        ? variantsList
+        : [{ id: 'var-' + Date.now(), label: '', price: '' }];
+
+      container.innerHTML = list
+        .map(
+          (v, idx) => `
+        <div class="variant-row flex items-center gap-1.5" data-variant-id="${escapeHtml(v.id || 'var-' + idx)}">
+          <input type="text" required placeholder="款式名稱（如：2斤/袋）" value="${escapeHtml(v.label || '')}"
+            class="variant-label flex-1 min-w-0 px-2.5 py-2 rounded-xl border border-gray-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          <input type="number" min="1" required placeholder="價錢" value="${v.price !== undefined && v.price !== '' ? Number(v.price) : ''}"
+            class="variant-price w-24 px-2.5 py-2 rounded-xl border border-gray-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          <button type="button" class="remove-variant-btn w-8 h-8 rounded-xl bg-white border border-gray-200 text-gray-500 hover:text-red-600 hover:border-red-200 flex items-center justify-center shrink-0 transition" title="移除款式">
+            <i class="fa-solid fa-xmark text-xs"></i>
+          </button>
+        </div>
+      `
+        )
+        .join('');
+    }
+
     // 綁定所有事件
     document.addEventListener('click', async (e) => {
+      // 選擇商品款式
+      const selectVarBtn = e.target.closest('[data-select-variant]');
+      if (selectVarBtn) {
+        const pid = selectVarBtn.dataset.selectVariant;
+        const vid = selectVarBtn.dataset.variantId;
+        selectedVariantByProduct[pid] = vid;
+        renderCustomerProducts();
+        return;
+      }
+
       // 顧客商品卡與購物車內的 + / - / 加入購物車
       const actionBtn = e.target.closest('[data-action]');
       if (actionBtn) {
         const action = actionBtn.dataset.action;
-        const id = actionBtn.dataset.id;
-        if (action === 'add' || action === 'inc') updateCartQty(id, 1);
-        if (action === 'dec') updateCartQty(id, -1);
+        const ckey = actionBtn.dataset.ckey;
+        if (action === 'add' || action === 'inc') updateCartQtyByKey(ckey, 1);
+        if (action === 'dec') updateCartQtyByKey(ckey, -1);
+        return;
+      }
+
+      // 移除款式列（表單內）
+      const removeVarBtn = e.target.closest('.remove-variant-btn');
+      if (removeVarBtn) {
+        const rows = document.querySelectorAll('#variantRowsContainer .variant-row');
+        if (rows.length <= 1) {
+          showToast('至少需要保留一個款式', true);
+          return;
+        }
+        removeVarBtn.closest('.variant-row').remove();
         return;
       }
 
@@ -1270,9 +1483,8 @@
           document.getElementById('productFormTitle').textContent = '編輯水果商品';
           document.getElementById('editProductId').value = prod.id;
           document.getElementById('prodName').value = prod.name;
-          document.getElementById('prodSize').value = prod.size || '';
-          document.getElementById('prodSpec').value = prod.spec;
-          document.getElementById('prodPrice').value = prod.price;
+          document.getElementById('prodDesc').value = prod.description || '';
+          renderVariantRows(prod.variants);
           document.getElementById('prodImage').value = prod.image || '';
           document.getElementById('prodImagePreview').src = prod.image && prod.image.trim() ? prod.image : fallbackImage;
           document.getElementById('prodIsSpecial').checked = Boolean(prod.isSpecial);
@@ -1303,10 +1515,29 @@
       }
     });
 
+    // 新增款式列按鈕
+    document.getElementById('addVariantRowBtn').addEventListener('click', () => {
+      const container = document.getElementById('variantRowsContainer');
+      const div = document.createElement('div');
+      div.className = 'variant-row flex items-center gap-1.5';
+      div.dataset.variantId = 'var-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5);
+      div.innerHTML = `
+        <input type="text" required placeholder="款式名稱（如：5斤/禮盒）"
+          class="variant-label flex-1 min-w-0 px-2.5 py-2 rounded-xl border border-gray-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-brand-500" />
+        <input type="number" min="1" required placeholder="價錢"
+          class="variant-price w-24 px-2.5 py-2 rounded-xl border border-gray-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-brand-500" />
+        <button type="button" class="remove-variant-btn w-8 h-8 rounded-xl bg-white border border-gray-200 text-gray-500 hover:text-red-600 hover:border-red-200 flex items-center justify-center shrink-0 transition" title="移除款式">
+          <i class="fa-solid fa-xmark text-xs"></i>
+        </button>
+      `;
+      container.appendChild(div);
+    });
+
     // 購物車開關與清空
     document.getElementById('openCartBtn').addEventListener('click', openCartDrawer);
     document.getElementById('closeCartBtn').addEventListener('click', closeCartDrawer);
     document.getElementById('cartBackdrop').addEventListener('click', closeCartDrawer);
+    document.getElementById('pickupMethod').addEventListener('change', updateDeliveryHint);
     document.getElementById('clearCartBtn').addEventListener('click', () => {
       cart = {};
       renderCustomerProducts();
@@ -1317,16 +1548,8 @@
     // 送出訂單
     document.getElementById('checkoutForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const cartItems = [];
-      let totalAmount = 0;
-
-      Object.entries(cart).forEach(([pid, qty]) => {
-        const p = products.find((x) => x.id === pid);
-        if (p && !p.soldOut && qty > 0) {
-          cartItems.push({ name: p.name, spec: p.spec, price: Number(p.price), qty });
-          totalAmount += Number(p.price) * qty;
-        }
-      });
+      const cartItems = getCartItems();
+      const totalAmount = cartItems.reduce((sum, i) => sum + i.price * i.qty, 0);
 
       if (cartItems.length === 0) {
         showToast('購物車是空的', true);
@@ -1340,7 +1563,7 @@
       const orderNumber = generateOrderNumber();
       const now = new Date();
       const createdAt = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-      const itemsText = cartItems.map((i) => `${i.name}(${i.spec}) x${i.qty} = NT$${i.price * i.qty}`).join('、');
+      const itemsText = cartItems.map((i) => `${i.name}[${i.variantLabel}] x${i.qty} = NT$${i.price * i.qty}`).join('、');
 
       const orderData = {
         orderNumber,
@@ -1473,11 +1696,12 @@
       });
     });
 
-    // 新增 / 編輯商品表單
+    // 新增商品表單
     document.getElementById('openAddProductBtn').addEventListener('click', () => {
       document.getElementById('productFormTitle').textContent = '新增水果商品';
       document.getElementById('editProductId').value = '';
       document.getElementById('productForm').reset();
+      renderVariantRows([{ id: 'var-' + Date.now(), label: '', price: '' }]);
       document.getElementById('prodImagePreview').src = 'https://placehold.co/120x120/f0fdf4/15803d?text=Preview';
       document.getElementById('productFormModal').classList.remove('hidden');
     });
@@ -1530,14 +1754,36 @@
       e.preventDefault();
       const id = document.getElementById('editProductId').value;
       const name = document.getElementById('prodName').value.trim();
-      const size = document.getElementById('prodSize').value.trim();
-      const spec = document.getElementById('prodSpec').value.trim();
-      const price = Number(document.getElementById('prodPrice').value);
+      const description = document.getElementById('prodDesc').value.trim();
+
+      const variantRows = Array.from(document.querySelectorAll('#variantRowsContainer .variant-row'));
+      const variants = variantRows
+        .map((row, idx) => ({
+          id: row.dataset.variantId || `var-${idx + 1}`,
+          label: row.querySelector('.variant-label').value.trim(),
+          price: Number(row.querySelector('.variant-price').value)
+        }))
+        .filter((v) => v.label && v.price > 0);
+
+      if (variants.length === 0) {
+        showToast('請至少填寫一組有效的款式名稱與價錢', true);
+        return;
+      }
+
       const image = document.getElementById('prodImage').value.trim() || `https://placehold.co/240x240/f0fdf4/15803d?text=${encodeURIComponent(name.slice(0, 4))}`;
       const isSpecial = document.getElementById('prodIsSpecial').checked;
       const soldOut = document.getElementById('prodSoldOut').checked;
 
-      const payload = { name, size, spec, price, image, isSpecial, soldOut };
+      const payload = {
+        name,
+        description,
+        variants,
+        spec: variants[0].label,
+        price: variants[0].price,
+        image,
+        isSpecial,
+        soldOut
+      };
 
       try {
         if (id) {
@@ -1545,7 +1791,7 @@
             await updateDoc(doc(getProductsCol(), id), payload);
           } else {
             const idx = products.findIndex((p) => p.id === id);
-            if (idx > -1) products[idx] = { ...products[idx], ...payload };
+            if (idx > -1) products[idx] = normalizeProduct({ ...products[idx], ...payload });
             renderAll();
           }
           showToast('商品已更新');
@@ -1555,7 +1801,7 @@
           if (db && currentUser) {
             await setDoc(doc(getProductsCol(), newId), newDoc);
           } else {
-            products.push({ id: newId, ...newDoc });
+            products.push(normalizeProduct({ id: newId, ...newDoc }));
             renderAll();
           }
           showToast('已新增商品');
@@ -1594,16 +1840,35 @@
     // 匯出 CSV
     document.getElementById('exportCsvBtn').addEventListener('click', exportOrdersToCSV);
 
-    // Google Sheets 設定儲存與清除
-    document.getElementById('saveGasUrlBtn').addEventListener('click', async () => {
-      const url = document.getElementById('gasUrlInput').value.trim();
-      gasWebhookUrl = url;
+    // 隱藏 / 打開顧客端商品頁面
+    document.getElementById('toggleStorefrontBtn').addEventListener('click', async () => {
+      isProductPageHidden = !isProductPageHidden;
+      applyStorefrontSettingsUI();
       try {
         if (db && currentUser) {
-          await setDoc(getSettingsDoc(), { gasUrl: url }, { merge: true });
+          await setDoc(getSettingsDoc(), { isProductPageHidden }, { merge: true });
+        }
+        showToast(isProductPageHidden ? '已隱藏顧客端商品頁面' : '已重新打開顧客端商品頁面');
+      } catch (err) {
+        console.error('更新商品頁面狀態失敗:', err);
+        showToast('狀態已更新（本機顯示）');
+      }
+    });
+
+    // Google Sheets 與外送滿額設定儲存與清除
+    document.getElementById('saveGasUrlBtn').addEventListener('click', async () => {
+      const url = document.getElementById('gasUrlInput').value.trim();
+      const rawMin = Number(document.getElementById('deliveryMinAmountInput').value);
+      const nextMin = Number.isFinite(rawMin) && rawMin >= 0 ? rawMin : 500;
+      gasWebhookUrl = url;
+      deliveryMinAmount = nextMin;
+      updateDeliveryHint();
+      try {
+        if (db && currentUser) {
+          await setDoc(getSettingsDoc(), { gasUrl: url, deliveryMinAmount: nextMin }, { merge: true });
         }
         const msg = document.getElementById('gasStatusMsg');
-        msg.textContent = url ? '已儲存！新訂單將自動同步至 Google Sheets。' : '已清除網址設定。';
+        msg.textContent = `已儲存！外送滿額門檻為 NT$${nextMin}${url ? '，新訂單將同步至 Google Sheets。' : '。'}`;
         msg.classList.remove('hidden');
         showToast('設定已儲存');
       } catch (err) {
@@ -1623,14 +1888,6 @@
     document.getElementById('copyGasCodeBtn').addEventListener('click', () => {
       copyText(document.getElementById('gasCodeBlock').textContent);
     });
-
-    // LINE 行動條碼視窗開關
-    const openLineQrModal = () => document.getElementById('lineQrModal').classList.remove('hidden');
-    const closeLineQrModal = () => document.getElementById('lineQrModal').classList.add('hidden');
-    document.getElementById('openLineQrBtn').addEventListener('click', openLineQrModal);
-    document.getElementById('closeLineQrBtn').addEventListener('click', closeLineQrModal);
-    document.getElementById('closeLineQrBottomBtn').addEventListener('click', closeLineQrModal);
-    document.getElementById('lineQrBackdrop').addEventListener('click', closeLineQrModal);
 
     // 啟動應用程式
     window.addEventListener('load', initApp);
